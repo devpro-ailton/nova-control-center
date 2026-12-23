@@ -1,0 +1,76 @@
+name: nova-control-center
+services:
+  api:
+    image: nova-control-center-api:5.0.0
+    build: ./backend
+    environment:
+      NCC_METRICS_FILE: /metrics/metrics.json
+      NCC_STALE_SECONDS: "120"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65 -XX:+ExitOnOutOfMemoryError"
+    volumes:
+      - type: bind
+        source: ${NCC_METRICS_DIR:-/var/lib/nova-control-center}
+        target: /metrics
+        read_only: true
+      - history_data:/app/history
+      - type: bind
+        source: /var/lib/nova-control-center-ops/queue
+        target: /ops-queue
+      - type: bind
+        source: /var/lib/nova-control-center-ops/results
+        target: /ops-results
+        read_only: true
+      - type: bind
+        source: /var/lib/nova-control-center-nova-ro
+        target: /nova-ro
+        read_only: true
+      - type: bind
+        source: /var/lib/nova-control-center-auth-bootstrap
+        target: /bootstrap
+        read_only: true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 15
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  web:
+    image: nova-control-center-web:5.0.0
+    build: ./frontend
+    environment:
+      APP_NAME: "NOVA Control Center"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${NCC_APP_KEY:?Execute scripts/install.sh}
+      APP_URL: http://localhost:${NCC_PORT:-8095}
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: "30"
+      SESSION_EXPIRE_ON_CLOSE: "true"
+      SESSION_HTTP_ONLY: "true"
+      SESSION_SAME_SITE: strict
+      SESSION_SECURE_COOKIE: "false"
+      SESSION_ENCRYPT: "true"
+      CACHE_STORE: array
+      LOG_CHANNEL: stderr
+      NCC_API_URL: http://api:8080
+    ports:
+      - "127.0.0.1:${NCC_PORT:-8095}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: 0.75
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  history_data:

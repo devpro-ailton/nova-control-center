@@ -1,0 +1,14 @@
+Validação local da V4.0:
+19 testes Python aprovados (incluindo 7 testes do executor com Docker simulado).
+3 testes JavaScript para gráficos aprovados.
+Sintaxe Bash, JSON, XML, JavaScript aprovadas.
+Classes Java de operações e repositório compiladas com JDK 21 e stubs locais das
+dependências Spring/Jackson; não substitui o build Maven.
+Testes Java OperationsServiceTest e SecurityIntegrationTest incluídos para fila,
+confirmação, bloqueio de alvos e RBAC.
+Maven, PHP, Docker e o host real não disponíveis no ambiente de geração: build
+completo de Java, compilação Blade e smoke no servidor ainda necessários.
+Nenhum comando real de parar/reiniciar/iniciar serviços foi executado nos testes.
+SMOKE V4.0 OK verifica estados do executor e recusa de alvo crítico; não comprova
+a execução real de operações autorizadas. Para isso, testar somente em ambiente
+de teste ou janela de manutenção, com autorização explícita.

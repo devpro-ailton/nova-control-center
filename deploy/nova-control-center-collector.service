@@ -1,0 +1,20 @@
+[Unit]
+Description=NOVA Control Center - coleta de metricas somente leitura
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0022
+ExecStart=/usr/bin/python3 /usr/local/libexec/nova-control-center-collector.py --output /var/lib/nova-control-center/metrics.json
+TimeoutStartSec=50
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/nova-control-center
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true

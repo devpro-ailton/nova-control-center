@@ -1,0 +1,27 @@
+Validação local:
+19 testes Python aprovados (coletores e executor V4 simulado, preservados).
+3 testes de gráficos JavaScript aprovados.
+Sintaxe Bash, JSON, XML e JavaScript aprovada.
+Classes Java V5 compiladas pelo JDK 21 com stubs locais de Spring/Jackson.
+10 verificações executadas da política de governança Java (limites, tokens
+conhecidos, referências ambíguas, amostra desatualizada e falta de dados).
+Testes JUnit incluídos: GovernancePolicyTest e GovernanceRepositoryTest
+(lifecycle do incidente, deduplicação, reconhecimento, encerramento/reabertura,
+revisão de configuração, nota) e SecurityIntegrationTest (RBAC V5).
+Maven, PHP, Docker e H2 real não disponíveis no ambiente de geração. O build
+Maven completo, testes H2, compilação Blade e smoke real são pré-requisitos de
+instalação no servidor. Não se afirma V5 validada no servidor até SMOKE V5.0 OK.
+O smoke não aciona operações reais Docker, não cria notas fictícias e somente
+testa recusa de limiar inválido. Nenhuma alteração de produção NOVA.
+
+Correção após tentativa no host: a alteração de tag da versão do aplicativo
+afetou indevidamente modelVersion/namespace/schemaLocation do Maven.
+Restaurado o modelo POM 4.0.0 e mantida a versão do aplicativo 5.0.0.
+Teste semântico do POM acrescido ao test-local.sh. A validação completa do
+Maven no host ainda deve ser repetida.
+
+Segundo teste no host após correção POM: 23 testes Maven, 22 aprovados,
+1 falha SecurityIntegrationTest (HTTP 401 em vez de HTTP 400 para JSON
+incompleto). Compilação Java completa aprovada. Adicionado handler local de
+HttpMessageNotReadableException igual ao padrão da API de autenticação, sem
+relaxar RBAC nem alterar o teste. A correção ainda requer nova execução Maven.

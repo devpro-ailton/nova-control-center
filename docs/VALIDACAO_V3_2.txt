@@ -1,0 +1,11 @@
+Validação local:
+12 testes unitários Python aprovados (8 coletor de hardware + 4 novo coletor).
+3 testes de gráfico local JavaScript aprovados.
+Sintaxe Bash, JSON, XML e JavaScript aprovada.
+Testes adicionais Java: NovaSnapshotServiceTest (ausente/live/stale/inválido)
+e SecurityIntegrationTest (RBAC para o novo endpoint).
+Não há Maven/PHP/Docker/PostgreSQL disponíveis no ambiente local de geração.
+A consulta real, compilação Maven, integração Spring Security, compilação Blade
+e smoke test PHP/Java serão executados no servidor durante a instalação. Não
+se declara a V3.2 validada em produção até receber SMOKE V3.2 OK.
+A V3.1 permanece ativa se build ou pré-validação SQL falhar.

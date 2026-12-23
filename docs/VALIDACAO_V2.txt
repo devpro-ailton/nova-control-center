@@ -1,0 +1,23 @@
+test_atomic_export (test_collector.CollectorTests.test_atomic_export) ... ok
+test_demo_contract (test_collector.CollectorTests.test_demo_contract) ... ok
+test_docker_filter_and_health (test_collector.CollectorTests.test_docker_filter_and_health) ... ok
+test_docker_unavailable_not_fake (test_collector.CollectorTests.test_docker_unavailable_not_fake) ... ok
+test_gpu_multiple_and_missing_values (test_collector.CollectorTests.test_gpu_multiple_and_missing_values) ... ok
+test_gpu_unavailable (test_collector.CollectorTests.test_gpu_unavailable) ... ok
+test_ollama_no_fake_counts (test_collector.CollectorTests.test_ollama_no_fake_counts) ... ok
+test_real_host_properties (test_collector.CollectorTests.test_real_host_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.303s
+
+OK
+Manifestos JSON e XML válidos; scripts Bash sem erros de sintaxe.
+3 testes de gráfico OK: vazio, lacuna e linha contínua.
+JavaScript: sintaxe validada.
+Maven não disponível: testes Java serão executados no build Docker.
+PHP não disponível: validação de runtime será realizada no servidor.
+
+Compose validado estaticamente: dois serviços, tags V2, volume dedicado, snapshot somente leitura e bind loopback.
+Períodos Java: 4 faixas e rejeição de entrada inválida aprovadas.
+Compilação parcial Java 21: Snapshot, Overview, Period, HistoryResponse, HistoryRepository e HistoryRepositoryTest (apenas compilação, usando stubs de anotações/JUnit). Banco H2 e testes JUnit reais ainda pendentes no build Docker.
+Coletor e timer V1 preservados byte a byte.

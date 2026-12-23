@@ -1,0 +1,19 @@
+test_atomic_export (test_collector.CollectorTests.test_atomic_export) ... ok
+test_demo_contract (test_collector.CollectorTests.test_demo_contract) ... ok
+test_docker_filter_and_health (test_collector.CollectorTests.test_docker_filter_and_health) ... ok
+test_docker_unavailable_not_fake (test_collector.CollectorTests.test_docker_unavailable_not_fake) ... ok
+test_gpu_multiple_and_missing_values (test_collector.CollectorTests.test_gpu_multiple_and_missing_values) ... ok
+test_gpu_unavailable (test_collector.CollectorTests.test_gpu_unavailable) ... ok
+test_ollama_no_fake_counts (test_collector.CollectorTests.test_ollama_no_fake_counts) ... ok
+test_real_host_properties (test_collector.CollectorTests.test_real_host_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.306s
+
+OK
+Manifestos JSON e XML válidos; scripts Bash sem erros de sintaxe.
+Maven não disponível: testes Java serão executados no build Docker.
+PHP não disponível: validação de runtime será realizada no servidor.
+
+Coletor CLI: exportação DEMO e LIVE validada localmente, sem acesso à NOVA.
+Compose YAML: parseado e verificados bind loopback, API sem porta publicada e snapshot somente leitura.

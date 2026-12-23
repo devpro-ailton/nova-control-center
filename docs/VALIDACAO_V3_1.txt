@@ -1,0 +1,23 @@
+test_atomic_export (test_collector.CollectorTests.test_atomic_export) ... ok
+test_demo_contract (test_collector.CollectorTests.test_demo_contract) ... ok
+test_docker_filter_and_health (test_collector.CollectorTests.test_docker_filter_and_health) ... ok
+test_docker_unavailable_not_fake (test_collector.CollectorTests.test_docker_unavailable_not_fake) ... ok
+test_gpu_multiple_and_missing_values (test_collector.CollectorTests.test_gpu_multiple_and_missing_values) ... ok
+test_gpu_unavailable (test_collector.CollectorTests.test_gpu_unavailable) ... ok
+test_ollama_no_fake_counts (test_collector.CollectorTests.test_ollama_no_fake_counts) ... ok
+test_real_host_properties (test_collector.CollectorTests.test_real_host_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.302s
+
+OK
+Manifestos JSON e XML válidos; scripts Bash sem erros de sintaxe.
+3 testes de gráfico OK: vazio, lacuna e linha contínua.
+JavaScript: sintaxe validada.
+Maven não disponível: testes Java serão executados no build Docker.
+PHP não disponível: validação de runtime será realizada no servidor.
+
+Compilação parcial Java 21 de AuthModels, AuthRepository, AuthService, LoginThrottle com stubs de anotações e BCrypt/Spring; código principal compilou. Verificação executável de throttle (8 tentativas e reset), política de comprimento da senha, formato de usuário e hash SHA-256 aprovada. Isso não executa o BCrypt real, a API Spring Security nem H2.
+Compose YAML: somente api/web, tags 3.1.0, volume V2 preservado, bind loopback, API sem porta publicada, snapshot e bootstrap somente leitura; bootstrap não é montado no PHP e não há senha em variáveis Compose.
+Coletor e timer V2 preservados byte a byte.
+Suite JUnit real, build e smoke V3.1 pendentes no servidor.

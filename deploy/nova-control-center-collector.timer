@@ -1,0 +1,11 @@
+[Unit]
+Description=Atualiza metricas do NOVA Control Center
+
+[Timer]
+OnBootSec=15s
+OnUnitInactiveSec=30s
+AccuracySec=2s
+Unit=nova-control-center-collector.service
+
+[Install]
+WantedBy=timers.target
